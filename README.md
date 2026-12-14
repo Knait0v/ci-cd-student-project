@@ -1,54 +1,35 @@
 # CI/CD Student Project
 
-Учебный калькулятор на Python и workflow автоматической проверки.
+[![CI Status](https://github.com/Knait0v/ci-cd-student-project/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Knait0v/ci-cd-student-project/actions/workflows/ci.yml)
 
-Репозиторий: https://github.com/Knait0v/ci-cd-student-project
+Учебный калькулятор на Python и автоматические проверки GitHub Actions.
 
-Текущий статус автоматических проверок отображается на бейдже ниже.
-Для бейджа после создания репозитория запустите:
+## Что проверяет workflow
 
-```powershell
-python configure_badge.py YOUR_USERNAME
-```
+- Шесть тестов отдельно на Python 3.8, 3.9 и 3.10.
+- Покрытие исходников тестами: 100%.
+- Стиль кода: flake8.
+- Анализ безопасности: Bandit.
+- Отчёты XML/HTML сохраняются как artifacts.
 
-<!-- CI_BADGE -->
-[![CI Status](https://github.com/Knait0v/ci-cd-student-project/actions/workflows/ci.yml/badge.svg)](https://github.com/Knait0v/ci-cd-student-project/actions/workflows/ci.yml)
+Запуск: push в main или develop, pull request в main либо вручную через Actions.
+После успеха всей матрицы test запускаются lint и security.
 
 ## Локальный запуск
-
-Из корня проекта в Python 3.8, 3.9 или 3.10:
 
 ```powershell
 python -m pip install -r requirements.txt
 python -m pytest tests/ -v
 python -m pytest tests/ --cov=src --cov-report=xml --cov-report=html --cov-fail-under=100
-```
-
-Проверки стиля и безопасности (Python 3.10):
-
-```powershell
 python -m pip install -r requirements-dev.txt
 python -m flake8 src/ tests/ --count --show-source --statistics --max-line-length=100
 python -m bandit -r src/ -f html -o security-report.html
 ```
 
-## Как работает CI
+## Примечания
 
-Push в main или develop, либо pull request в main запускает workflow.
-Матрица test выполняет шесть тестов отдельно на Python 3.8, 3.9 и 3.10.
-Только после успеха всей матрицы запускаются lint и security.
-XML/HTML-покрытие и HTML-отчёт Bandit сохраняются как artifacts.
-Codecov включается, когда в репозиторий добавлен секрет CODECOV_TOKEN.
-Без токена этот шаг пропускается, отчёты остаются в artifacts.
-
-## Что нужно сделать на GitHub
-
-1. Создать репозиторий ci-cd-student-project с основной веткой main.
-2. Загрузить содержимое этой папки, включая .github/workflows/ci.yml.
-3. Указать свой логин для бейджа и загрузить обновлённый README.md.
-4. Открыть Actions, дождаться успешного запуска всех трёх jobs.
-5. При необходимости подключить Codecov и добавить CODECOV_TOKEN в Secrets.
-
-Python 3.8–3.10 и версии pytest сохранены по условиям задания.
-Actions обновлены по официальной документации; отчёт Bandit не скрывает ошибки.
-Дополнительные задания с публикацией сайта и Slack в основной workflow не включены.
+Версии Python и pytest сохранены по заданию. Используется Ubuntu 22.04,
+поскольку Python 3.8 и 3.9 недоступны на Ubuntu 24.04 в setup-python.
+Codecov включается при добавлении секрета CODECOV_TOKEN. Без токена шаг
+пропускается, а отчёты покрытия доступны в artifacts GitHub Actions.
+Публикация сайта и уведомления Slack в основной workflow не включены.
